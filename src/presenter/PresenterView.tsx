@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import type { MouseEvent } from 'react'
 import { slides, talkSeconds } from '../slides'
 import { isTyping } from '../useDeck'
+import { SlidePreview } from './SlidePreview'
 import { useTimer } from './useTimer'
 import './presenter.css'
 
@@ -122,14 +123,19 @@ export function PresenterView({ index, go }: Props) {
           <h1>{slide.title}</h1>
           {slide.notes.map((text) => <Note key={text} text={text} />)}
         </section>
-        <aside className="presenter-next" aria-label="次のスライド">
-          <p className="presenter-label">次</p>
-          {next ? (
-            <>
-              <p className="presenter-next-title">{next.title}</p>
-              <p>目安 {next.seconds} 秒</p>
-            </>
-          ) : <p className="presenter-next-title">（最後のスライド）</p>}
+        <aside className="presenter-previews" aria-label="スライド">
+          <section>
+            <p className="presenter-label">今のスライド</p>
+            <div className="preview-slot"><SlidePreview index={index} /></div>
+          </section>
+          <section>
+            {next ? (
+              <>
+                <p className="presenter-label">次：{next.title}（目安 {next.seconds} 秒）</p>
+                <div className="preview-slot"><SlidePreview index={index + 1} /></div>
+              </>
+            ) : <p className="presenter-label">次：なし（最後のスライド）</p>}
+          </section>
         </aside>
       </main>
 

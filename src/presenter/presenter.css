@@ -140,7 +140,7 @@
 
 .presenter-main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(12rem, 18rem);
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 42%);
   gap: 1.5rem;
   min-height: 0;
 }
@@ -178,20 +178,53 @@
   color: var(--text-faint);
 }
 
-.presenter-next {
-  align-self: start;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg-sub);
-  color: var(--text-sub);
+/* 今のスライドに 3、次のスライドに 2 の割合で高さを分ける。どちらも、その高さと列の幅の両方に収まる大きさにする */
+.presenter-previews {
+  display: grid;
+  grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem;
+  min-height: 0;
 }
 
-.presenter .presenter-next-title {
-  margin: 0.3rem 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-strong);
+.presenter-previews > section {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.3rem;
+  min-height: 0;
+}
+
+.preview-slot {
+  container-type: size;
+}
+
+/* 中に 1600×900 で描いたスライドを、左上を基準に縮める。縮める率は SlidePreview が枠の幅から決める */
+.preview-frame {
+  position: relative;
+  width: min(100cqw, 100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.preview-canvas {
+  /* スライドの大きさの単位。聴衆用の画面の幅 1600px のときと同じ値に固定する */
+  --u: 16px;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1600px;
+  height: 900px;
+  overflow: hidden;
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+/* 中のスライドがスクロールできる大きさでも、縮小表示ではスクロールバーを出さない */
+.preview-canvas * {
+  scrollbar-width: none;
 }
 
 .presenter-footer {
@@ -205,12 +238,13 @@
   margin-right: auto;
 }
 
-@media (max-width: 700px) {
+/* 狭いと、縮小表示の中のスライドがスマートフォン向けの並びになる（@media は枠ではなくウィンドウの幅を見る）。台本だけにする */
+@media (max-width: 760px) {
   .presenter-main {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .presenter-next {
+  .presenter-previews {
     display: none;
   }
 }
