@@ -1,184 +1,313 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/* ---- 枠: スライド（残り全部）と、下端のページ番号・進捗バー ---- */
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+.deck {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+.stage {
+  min-height: 0;
+  overflow: hidden;
+  view-transition-name: stage;
 }
 
-#center {
+.slide {
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
+  justify-content: safe center;
+  gap: calc(4 * var(--u));
   width: 100%;
+  max-width: calc(100 * var(--u));
+  height: 100%;
+  margin: 0 auto;
+  padding: calc(3 * var(--u)) calc(7 * var(--u));
+  overflow-y: auto;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+.deck-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(0.6 * var(--u));
+  padding: calc(0.7 * var(--u)) calc(1.6 * var(--u)) calc(1 * var(--u));
+  font-size: max(0.875rem, calc(1.5 * var(--u)));
+  color: var(--text-sub);
+}
+
+.page-number {
+  min-width: 5em;
+  margin: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-button {
+  min-width: 2.4em;
+  padding: 0.2em 0.6em;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: none;
+}
+
+.page-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--text-strong);
+}
+
+.page-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: max(4px, calc(0.3 * var(--u)));
+  background: var(--bg-sub);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+/* ---- スライドの文字: 見出し・添え書き・小さな注の 3 段だけ ---- */
+
+.slide h1,
+.slide h2 {
+  margin: 0;
+  font-size: max(2rem, calc(5.4 * var(--u)));
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-strong);
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+
+.lead {
+  margin: calc(1.4 * var(--u)) 0 0;
+  font-size: max(1.125rem, calc(2.4 * var(--u)));
+  line-height: 1.6;
+  color: var(--text-sub);
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+
+.note {
+  margin: 0;
+  font-size: max(0.875rem, calc(1.7 * var(--u)));
+  color: var(--text-faint);
+}
+
+/* ---- 1 表紙 ---- */
+
+.slide-title h1 {
+  font-size: max(4.5rem, calc(17 * var(--u)));
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.slide-title h1 span {
+  color: var(--accent);
+}
+
+.slide-title .lead {
+  margin-top: calc(4 * var(--u));
+  font-size: max(1.5rem, calc(3.5 * var(--u)));
+  line-height: 1.5;
+  color: var(--text-strong);
+}
+
+/* ---- 言葉だけで見せるスライド（コンセプト・まとめ） ---- */
+
+.slide-statement h2 {
+  font-size: max(2.5rem, calc(8 * var(--u)));
+}
+
+.slide-statement .lead {
+  margin-top: calc(2.4 * var(--u));
+  font-size: max(1.25rem, calc(2.8 * var(--u)));
+}
+
+/* ---- 2 課題: 同じことを書いた 2 つの文書 ---- */
+
+.excerpts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(2 * var(--u));
+}
+
+.excerpt {
+  padding: calc(2.2 * var(--u)) calc(2.6 * var(--u));
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-sub);
+}
+
+.excerpt-path {
+  margin: 0 0 calc(1 * var(--u));
+  font-family: var(--mono);
+  font-size: max(0.875rem, calc(1.7 * var(--u)));
+  color: var(--text-sub);
+}
+
+.excerpt-body {
+  margin: 0;
+  font-size: max(1.125rem, calc(2.6 * var(--u)));
+  line-height: 1.6;
+  color: var(--text-strong);
+}
+
+.excerpt mark {
+  padding: 0 0.15em;
+}
+
+/* ---- 4 検知と取り込み: 左半分は自動、右半分は人の判断 ---- */
+
+.handoff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.handoff > div {
+  padding: calc(2.6 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u));
+  background: var(--bg-sub);
+}
+
+.handoff > .is-human {
+  background: var(--bg-selected);
+}
+
+.handoff dt {
+  font-size: max(1.5rem, calc(3.4 * var(--u)));
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.handoff dd {
+  margin: calc(0.8 * var(--u)) 0 0;
+  font-size: max(1.0625rem, calc(2 * var(--u)));
+  line-height: 1.7;
+  word-break: auto-phrase;
+}
+
+/* ---- 5 概要層と本文層 ---- */
+
+.layers {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: calc(5 * var(--u));
+  align-items: center;
+}
+
+.layer-doc {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: max(1rem, calc(1.9 * var(--u)));
+}
+
+.layer-doc > div {
+  padding: calc(1.6 * var(--u)) calc(2 * var(--u));
+}
+
+.layer-doc p {
+  margin: 0;
+}
+
+.layer-summary {
+  background: var(--bg-selected);
+  color: var(--text-strong);
+}
+
+.layer-name {
+  margin-bottom: calc(0.5 * var(--u)) !important;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.layer-body {
+  background: var(--bg-sub);
+  color: var(--text-faint);
+}
+
+.layer-body .layer-name {
+  color: var(--text-sub);
+}
+
+.figure-change {
+  margin: 0;
+  font-size: max(2.25rem, calc(6 * var(--u)));
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-strong);
+}
+
+.figure-change small {
+  display: block;
+  font-size: 0.5em;
+  color: var(--text-sub);
+}
+
+.figure-caption {
+  margin: calc(1 * var(--u)) 0 0;
+  font-size: max(0.9375rem, calc(1.7 * var(--u)));
+  color: var(--text-sub);
+}
+
+/* ---- 切り替え: 進む向きに少しだけ動かす ---- */
+
+@keyframes leave {
+  to { opacity: 0; transform: translateX(calc(-2% * var(--dir))); }
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateX(calc(2% * var(--dir))); }
+}
+
+::view-transition-group(*) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html:active-view-transition-type(forward) { --dir: 1; }
+html:active-view-transition-type(backward) { --dir: -1; }
+
+::view-transition-old(stage) {
+  animation: 220ms cubic-bezier(0.2, 0, 0, 1) both leave;
+}
+
+::view-transition-new(stage) {
+  animation: 220ms cubic-bezier(0.2, 0, 0, 1) both enter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* 手元のスマートフォンで見返すとき。1 列に積んで縦にスクロールする */
+@media (max-width: 760px) {
+  .slide {
+    gap: 2rem;
+    padding: 2rem 1.25rem;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+  .excerpts,
+  .handoff,
+  .layers {
+    grid-template-columns: 1fr;
   }
 }
