@@ -24,31 +24,6 @@ export function StatusSlide() {
   )
 }
 
-export function NextSlide() {
-  return (
-    <div className="slide">
-      <div>
-        <h2>次は、AI による定期健診。</h2>
-        <p className="lead">今の audit は機械的な検査。意味の矛盾は、書く瞬間にしか確かめられない。</p>
-      </div>
-      <dl className="roadmap">
-        <div className="is-main">
-          <dt>定期健診</dt>
-          <dd>変わった文書とその関連を AI が読み、矛盾と古さの修正案を PR にする。</dd>
-        </div>
-        <div>
-          <dt>常駐の検知</dt>
-          <dd>AI を使っていない間も、変更に気づく。</dd>
-        </div>
-        <div>
-          <dt>意味検索</dt>
-          <dd>追加するかを検討する。</dd>
-        </div>
-      </dl>
-    </div>
-  )
-}
-
 export function ClosingSlide() {
   return (
     <div className="slide slide-statement">

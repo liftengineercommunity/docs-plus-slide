@@ -1,4 +1,4 @@
-/* ---- 枠: スライド（残り全部）と、下端のページ番号・進捗バー ---- */
+/* ---- 枠: スライド（残り全部）と、下端の前後ボタン ---- */
 
 .deck {
   display: grid;
@@ -37,13 +37,6 @@
   color: var(--text-sub);
 }
 
-.page-number {
-  min-width: 5em;
-  margin: 0;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
 .page-button {
   min-width: 2.4em;
   padding: 0.2em 0.6em;
@@ -60,19 +53,6 @@
 .page-button:disabled {
   opacity: 0.4;
   cursor: default;
-}
-
-.progress {
-  position: absolute;
-  inset: auto 0 0;
-  height: max(4px, calc(0.3 * var(--u)));
-  background: var(--bg-sub);
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--accent);
-  transform-origin: left;
 }
 
 /* ---- スライドの文字: 見出し・添え書き・小さな注の 3 段だけ ---- */
@@ -367,15 +347,11 @@
   right: 100%;
 }
 
-/* ---- 8 現在地・9 今後 ---- */
-
-.features,
-.roadmap {
-  display: grid;
-  margin: 0;
-}
+/* ---- 8 現在地 ---- */
 
 .features {
+  display: grid;
+  margin: 0;
   grid-template-columns: 1fr 1fr;
   gap: calc(3.6 * var(--u)) calc(5 * var(--u));
 }
@@ -385,39 +361,18 @@
   border-top: 2px solid var(--border);
 }
 
-:is(.features, .roadmap) dt {
+.features dt {
   font-size: max(1.25rem, calc(2.5 * var(--u)));
   font-weight: 700;
   line-height: 1.4;
   color: var(--text-strong);
 }
 
-:is(.features, .roadmap) dd {
+.features dd {
   margin: calc(0.6 * var(--u)) 0 0;
   font-size: max(1rem, calc(1.9 * var(--u)));
   color: var(--text-sub);
   word-break: auto-phrase;
-}
-
-/* 次にやることを主役にし、その先は小さく添える */
-.roadmap {
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: calc(3 * var(--u));
-  align-items: start;
-}
-
-.roadmap > div {
-  padding: calc(2 * var(--u)) 0;
-}
-
-.roadmap .is-main {
-  padding: calc(2 * var(--u)) calc(2.4 * var(--u));
-  border-radius: 6px;
-  background: var(--bg-selected);
-}
-
-.roadmap .is-main dd {
-  color: var(--text);
 }
 
 /* ---- デモ: 画面が主役なので、見出しは 1 行に抑えて場所を譲る ---- */
@@ -488,8 +443,7 @@ html:active-view-transition-type(backward) { --dir: -1; }
   .excerpts,
   .handoff,
   .layers,
-  .features,
-  .roadmap {
+  .features {
     grid-template-columns: 1fr;
   }
 
