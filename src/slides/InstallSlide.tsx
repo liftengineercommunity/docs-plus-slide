@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { use, useEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
+import { InPreview } from './preview'
 
 /** コマンドは docs+ 本体の README「インストール」と同じもの。本体で変わったら、ここも直す */
 const platforms = [
@@ -83,9 +84,12 @@ const scrollBehavior = () =>
 export function InstallSlide() {
   const slide = useRef<HTMLDivElement>(null)
   const usage = useRef<HTMLElement>(null)
+  const inPreview = use(InPreview)
 
-  // ↑↓ でスクロールする。隠れている間は Activity が effect を外すので、ほかのスライドには効かない
+  // ↑↓ でスクロールする。隠れている間は Activity が effect を外すので、ほかのスライドには効かない。
+  // 発表者用の画面の縮小表示では付けない。↑↓ は台本のスクロールに使うため
   useEffect(() => {
+    if (inPreview) return
     function onKeyDown(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
       const direction = { ArrowDown: 1, ArrowUp: -1 }[event.key]
@@ -95,7 +99,7 @@ export function InstallSlide() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
+  }, [inPreview])
 
   return (
     <div className="slide slide-install" ref={slide}>
