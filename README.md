@@ -1,78 +1,41 @@
-# React + TypeScript + Vite
+# docs-plus-slide
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[docs+](https://github.com/liftengineercommunity/docs-plus) の発表用スライドです。Vite + React + TypeScript の静的サイトで、サーバーや API には接続しません。
 
-Currently, two official plugins are available:
+## 操作
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| キー | 動き |
+|---|---|
+| `→` / `Enter` | 次のスライド |
+| `←` | 前のスライド |
+| `Esc` | デモの検索欄から抜ける（入力中は矢印キーが文字の移動になります） |
 
-## React Compiler
+`/7` のように URL にページ番号を付けると、そのスライドを直接開けます。
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## 開発
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm install
+npm run dev
+npm run build    # dist/ に出力
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+- スライドの並び: `src/slides/index.ts`
+- デモの文書と指摘: `src/demo/documents.ts`、`src/demo/findings.ts`（架空のチームの作り話）
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Cloudflare Pages
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| 設定 | 値 |
+|---|---|
+| ビルドコマンド | `npm run build` |
+| 出力ディレクトリ | `dist` |
+| Node.js | `.node-version` の値 |
 
-```
+SPA のフォールバックは、トップレベルに `404.html` が無ければ Cloudflare Pages が自動で行います。そのため `404.html` は置きません。`_redirects` は実在するファイルより優先されるので、`/* /index.html 200` も書きません。
+
+## デモと実物の違い
+
+- 実物の画面は表示専用です。「取り込む」「見送る」の判断は、各自の AI クライアントで行います。
+- 実物の `audit` は機械的な検査で、意味の矛盾は見つけません。矛盾と重複は「書く前の確認」で見つかります。デモのカードには、どの仕組みで見つかるかを書いています。
+- 矛盾・重複・古さ・表記ゆれを 1 か所に並べたのも、一覧の ☆ も、状態行の最終 audit も、デモのための簡略化です。

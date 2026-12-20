@@ -1,0 +1,492 @@
+/* docs+ のデスクトップ画面の再現。寸法の比は本体の App.css に合わせ、文字はスクリーンで読めるよう
+   スライドの単位（--u）で大きくする */
+.demo {
+  --d-xs: max(0.75rem, calc(1.1 * var(--u)));
+  --d-sm: max(0.8125rem, calc(1.2 * var(--u)));
+  --d-md: max(0.9375rem, calc(1.4 * var(--u)));
+  --d-lg: max(1.125rem, calc(1.7 * var(--u)));
+  --d-xl: max(1.375rem, calc(2.2 * var(--u)));
+  --s: calc(0.35 * var(--u));
+
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: var(--d-sm);
+  overflow: hidden;
+}
+
+.demo p,
+.demo h3,
+.demo ul {
+  margin: 0;
+}
+
+/* ---- 上部: 状態行と検索 ---- */
+
+.demo-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 calc(4 * var(--s));
+  padding: calc(2 * var(--s)) calc(4 * var(--s));
+  border-bottom: 1px solid var(--border);
+}
+
+.demo-brand {
+  color: var(--text-sub);
+}
+
+.demo-brand strong {
+  margin-right: 0.4em;
+  font-size: var(--d-md);
+  color: var(--text-strong);
+}
+
+.demo-status {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--d-xs);
+  color: var(--text-sub);
+}
+
+.demo-status span:not(:last-child)::after {
+  content: "・";
+  color: var(--text-faint);
+}
+
+.demo-status .is-stale {
+  font-weight: 600;
+  color: var(--stale-text);
+}
+
+.demo-status .is-issue {
+  font-weight: 600;
+  color: var(--issue-text);
+}
+
+.demo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(2 * var(--s));
+  padding: calc(2.5 * var(--s)) calc(4 * var(--s));
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-sub);
+}
+
+.demo-toolbar input {
+  flex: 1 1 16em;
+  min-width: 0;
+  padding: 0.4em 0.8em;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: var(--d-md);
+}
+
+.demo-toolbar input::placeholder {
+  color: var(--text-faint);
+}
+
+.demo-views {
+  display: flex;
+  gap: var(--s);
+}
+
+.demo-views button {
+  padding: 0.4em 1em;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-sub);
+}
+
+.demo-views button:hover {
+  border-color: var(--border);
+}
+
+.demo-views button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--bg-selected);
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.demo-count {
+  margin-left: 0.6em;
+  padding: 0 0.6em;
+  border-radius: 999px;
+  background: var(--stale-bg);
+  font-weight: 700;
+  color: var(--stale-text);
+}
+
+/* ---- 左右のペイン ---- */
+
+.demo-panes {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 2fr 3fr;
+  min-height: 0;
+}
+
+.demo-pane {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.demo-results {
+  border-right: 1px solid var(--border);
+}
+
+.result-count {
+  padding: calc(2 * var(--s)) calc(4 * var(--s)) var(--s);
+  font-size: var(--d-xs);
+  color: var(--text-sub);
+}
+
+.result-count[data-decided] {
+  font-size: var(--d-sm);
+  color: var(--text-strong);
+}
+
+.result-count:focus {
+  outline: none;
+}
+
+.result-list,
+.finding-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s);
+  padding: var(--s) calc(2 * var(--s)) calc(2 * var(--s));
+  list-style: none;
+}
+
+.result-row {
+  display: flex;
+  align-items: flex-start;
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+}
+
+.result-row:hover {
+  background: var(--bg-sub);
+}
+
+.result-row[data-selected] {
+  border-left-color: var(--accent);
+  background: var(--bg-selected);
+}
+
+.result-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(0.5 * var(--s));
+  min-width: 0;
+  padding: calc(2 * var(--s)) 0 calc(2 * var(--s)) calc(2 * var(--s));
+  border: none;
+  background: none;
+  text-align: left;
+}
+
+.result-title {
+  font-size: var(--d-md);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.result-line {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-sub);
+}
+
+.result-row[data-selected] :is(.result-line, .doc-meta) {
+  color: var(--text);
+}
+
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s) calc(1.5 * var(--s));
+  font-size: var(--d-xs);
+  color: var(--text-sub);
+}
+
+.chip {
+  padding: 0 0.7em;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--text);
+}
+
+.star-toggle {
+  flex: none;
+  padding: calc(1 * var(--s)) calc(2 * var(--s));
+  border: none;
+  border-radius: 6px;
+  background: none;
+  font-size: var(--d-lg);
+  line-height: 1.4;
+  color: var(--text-faint);
+}
+
+.star-toggle:hover,
+.star-toggle[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+.demo-empty {
+  padding: calc(4 * var(--s)) calc(2 * var(--s));
+  color: var(--text-sub);
+}
+
+/* ---- 確認が要る文書 ---- */
+
+.finding {
+  display: flex;
+  flex-direction: column;
+  gap: calc(1.5 * var(--s));
+  margin-bottom: calc(1 * var(--s));
+  padding: calc(3 * var(--s));
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-sub);
+}
+
+.finding h3 {
+  font-size: var(--d-md);
+  line-height: 1.45;
+  color: var(--text-strong);
+  text-wrap: pretty;
+}
+
+.finding-kind {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  font-size: var(--d-xs);
+  color: var(--text-sub);
+}
+
+.badge {
+  padding: 0 0.5em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: var(--stale-bg);
+  font-weight: 700;
+  color: var(--stale-text);
+}
+
+.badge[data-kind="矛盾"] {
+  background: var(--issue-bg);
+  color: var(--issue-text);
+}
+
+.finding-docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s);
+}
+
+.finding-docs button {
+  padding: 0.1em 0.6em;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: var(--d-xs);
+  color: var(--accent);
+}
+
+.finding-docs button:hover,
+.finding-docs button[aria-current] {
+  border-color: var(--accent);
+}
+
+.finding-docs button[aria-current] {
+  background: var(--bg-selected);
+}
+
+.finding-proposal {
+  font-weight: 600;
+}
+
+.finding-actions {
+  display: flex;
+  gap: calc(2 * var(--s));
+}
+
+.finding-actions button,
+.demo-reset {
+  padding: 0.35em 1.2em;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.finding-actions button:hover,
+.demo-reset:hover {
+  border-color: var(--accent);
+}
+
+.finding-actions .is-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  font-weight: 700;
+  color: var(--bg);
+}
+
+.finding-actions .is-primary:hover {
+  background: color-mix(in oklab, var(--accent) 85%, white);
+}
+
+.demo-reset {
+  margin: 0 calc(2 * var(--s)) calc(3 * var(--s));
+  color: var(--text-sub);
+}
+
+/* ---- 文書 ---- */
+
+.demo-doc article {
+  max-width: 46em;
+  margin: 0 auto;
+  padding: calc(5 * var(--s)) calc(7 * var(--s));
+  font-size: var(--d-md);
+}
+
+.doc-header {
+  display: flex;
+  flex-direction: column;
+  gap: calc(1.5 * var(--s));
+  margin-bottom: calc(4 * var(--s));
+  padding-bottom: calc(4 * var(--s));
+  border-bottom: 1px solid var(--border);
+}
+
+.doc-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.doc-title h3 {
+  font-size: var(--d-xl);
+  line-height: 1.3;
+  color: var(--text-strong);
+}
+
+.doc-title .star-toggle {
+  padding-block: 0;
+  font-size: var(--d-xl);
+  line-height: 1.3;
+}
+
+.doc-summary {
+  color: var(--text-sub);
+}
+
+.doc-body {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.doc-body :is(p, ul, ol, pre, table, figure) {
+  margin: 0 0 1em;
+}
+
+.doc-body :is(ul, ol) {
+  padding-left: 1.6em;
+}
+
+.doc-body .contains-task-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.doc-body h4 {
+  margin: 1.6em 0 0.5em;
+  font-size: var(--d-lg);
+  line-height: 1.4;
+  color: var(--text-strong);
+}
+
+.doc-body > h4:first-child {
+  margin-top: 0;
+}
+
+.doc-body strong {
+  color: var(--text-strong);
+}
+
+.doc-body pre {
+  padding: calc(2 * var(--s)) calc(3 * var(--s));
+  border-radius: 6px;
+  background: var(--bg-sub);
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.doc-body code {
+  font-size: 0.9em;
+}
+
+.doc-body table {
+  border-collapse: collapse;
+}
+
+.doc-body :is(th, td) {
+  padding: 0.25em 0.9em;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.doc-link {
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  text-decoration: underline;
+  color: var(--accent);
+}
+
+.diagram {
+  padding: calc(3 * var(--s));
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--diagram-surface);
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+@media (max-width: 760px) {
+  .demo {
+    flex: none;
+  }
+
+  .demo-panes {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-pane {
+    max-height: 70dvh;
+  }
+
+  .demo-results {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
