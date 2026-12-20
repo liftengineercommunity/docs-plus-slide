@@ -7,7 +7,7 @@ const choices = [
     name: 'Rust',
     logo: rustLogo,
     role: '本体（検索・監査・MCP）',
-    reason: '最近流行ってきているので、使ってみました。速くて、バイナリ 1 つで配れるのも決め手。',
+    reason: '文書検索には、速さが要る。ほかの選択肢は、それだけで重い。流行りなのも、後押し。',
   },
   {
     name: 'Tauri',
