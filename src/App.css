@@ -344,7 +344,44 @@
   word-break: auto-phrase;
 }
 
-/* ---- 9 インストール: OS ごとに、端末に貼る 1 行を見せる ---- */
+/* ---- 9 技術選定: ロゴ・名前・役割・理由を、技術ごとに縦に並べる ---- */
+
+.techs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(3.6 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.techs img {
+  display: block;
+  width: max(4rem, calc(10 * var(--u)));
+  height: max(4rem, calc(10 * var(--u)));
+  object-fit: contain;
+}
+
+.techs h3 {
+  margin: calc(1.8 * var(--u)) 0 0;
+  font-size: max(1.5rem, calc(3.4 * var(--u)));
+  line-height: 1.4;
+  color: var(--text-strong);
+}
+
+.techs p {
+  margin: calc(1 * var(--u)) 0 0;
+  font-size: max(1rem, calc(1.9 * var(--u)));
+  word-break: auto-phrase;
+}
+
+.techs .tech-role {
+  margin-top: 0;
+  font-size: max(0.9375rem, calc(1.6 * var(--u)));
+  color: var(--text-sub);
+}
+
+/* ---- 10 インストール: OS ごとに、端末に貼る 1 行を見せる ---- */
 
 .slide-install {
   gap: calc(2.6 * var(--u));
@@ -564,7 +601,8 @@ html:active-view-transition-type(backward) { --dir: -1; }
 
   .handoff,
   .layers,
-  .features {
+  .features,
+  .techs {
     grid-template-columns: 1fr;
   }
 

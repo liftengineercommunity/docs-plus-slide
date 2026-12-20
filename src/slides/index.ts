@@ -4,6 +4,7 @@ import { DemoSlide } from './DemoSlide'
 import { InstallSlide } from './InstallSlide'
 import { ConceptSlide, HandoffSlide, LayersSlide, ProblemSlide, TitleSlide } from './opening'
 import { PipelineSlide } from './PipelineSlide'
+import { TechSlide } from './TechSlide'
 
 export interface Slide {
   title: string
@@ -37,7 +38,7 @@ export const slides: Slide[] = [
   {
     title: 'コンセプト',
     Content: ConceptSlide,
-    seconds: 25,
+    seconds: 20,
     notes: [
       'そこで docs+ は、検索よりも保守に重きを置きました。',
       '検索は入り口にすぎません。核にあるのは、AI が文書を書き、食い違いに気づき、人の判断で直していく仕組みです。',
@@ -46,7 +47,7 @@ export const slides: Slide[] = [
   {
     title: '検知と取り込み',
     Content: HandoffSlide,
-    seconds: 30,
+    seconds: 25,
     notes: [
       '役割は 2 つに分けています。',
       'GitHub での変更は、自動で見つけます。fetch して「手元より何コミット先にあるか」を伝えるだけで、手元の文書は変えません。',
@@ -77,7 +78,7 @@ export const slides: Slide[] = [
   {
     title: 'デモ',
     Content: DemoSlide,
-    seconds: 70,
+    seconds: 65,
     notes: [
       '画面を、操作を縮めて再現しました。',
       '【検索欄に「再試行」と入れる】検索すると、さきほどの 2 つの文書が並びます。【Esc で検索欄を抜ける】',
@@ -96,9 +97,18 @@ export const slides: Slide[] = [
     ],
   },
   {
+    title: '技術選定',
+    Content: TechSlide,
+    seconds: 20,
+    notes: [
+      '本体は Rust です。最近流行ってきているので、使ってみました。速いことと、バイナリ 1 つで配れることも理由です。',
+      'デスクトップアプリは Tauri です。同じ Rust から本体を呼べて、画面は React で作れます。',
+    ],
+  },
+  {
     title: 'インストール',
     Content: InstallSlide,
-    seconds: 20,
+    seconds: 15,
     notes: [
       'インストールは 1 行です。Mac はターミナル、Windows は PowerShell で実行します。',
       '【聴衆用の画面で ↓ を押してスクロールする】入れた後に使うコマンドも、ここにまとめました。',
