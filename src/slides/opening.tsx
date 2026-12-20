@@ -14,20 +14,10 @@ export function TitleSlide() {
 
 export function ProblemSlide() {
   return (
-    <div className="slide">
+    <div className="slide slide-statement">
       <div>
-        <h2>文書は、増えるほど食い違う。</h2>
-        <p className="lead">重複し、古くなる。全部を読んで確かめるのは、もう無理。</p>
-      </div>
-      <div className="excerpts">
-        <div className="excerpt">
-          <p className="excerpt-path">spec/payment-errors.md</p>
-          <p className="excerpt-body">自動の再試行は<br /><mark>最大 3 回</mark>まで。</p>
-        </div>
-        <div className="excerpt">
-          <p className="excerpt-path">ops/payment-incident.md</p>
-          <p className="excerpt-body">自動の再試行は<br /><mark>最大 5 回</mark>まで。</p>
-        </div>
+        <h2>文書は、増えるほど<br />食い違う。</h2>
+        <p className="lead">重複し、古くなる。<br />全部を読んで確かめるのは、もう無理。</p>
       </div>
     </div>
   )
