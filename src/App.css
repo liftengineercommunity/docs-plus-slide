@@ -14,6 +14,8 @@
 }
 
 .slide {
+  /* 中の .visually-hidden（absolute）の基準。無いと枠の外に置かれ、ページ全体が縦に伸びる */
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: safe center;
@@ -375,6 +377,159 @@
   word-break: auto-phrase;
 }
 
+/* ---- 9 インストール: OS ごとに、端末に貼る 1 行を見せる ---- */
+
+.slide-install {
+  gap: calc(2.6 * var(--u));
+}
+
+.slide-install .lead {
+  margin-top: calc(0.8 * var(--u));
+}
+
+.slide-install a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.slide-install a:hover {
+  color: var(--text-strong);
+}
+
+.installs {
+  display: grid;
+  gap: calc(1.8 * var(--u));
+}
+
+.install {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-sub);
+}
+
+.install header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2em calc(2 * var(--u));
+  padding: calc(0.9 * var(--u)) calc(1.8 * var(--u));
+  border-bottom: 1px solid var(--border);
+  font-size: max(0.9375rem, calc(1.6 * var(--u)));
+  color: var(--text-sub);
+}
+
+.install h3,
+.install header p {
+  margin: 0;
+}
+
+.install h3 {
+  font-size: max(1.25rem, calc(2.4 * var(--u)));
+  line-height: 1.4;
+  color: var(--text-strong);
+}
+
+.install small {
+  margin-left: 0.6em;
+  font-size: 0.67em;
+  font-weight: 400;
+  color: var(--text-sub);
+}
+
+.copy-button {
+  min-width: 9em;
+  margin-left: auto;
+  padding: 0.3em 1em;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: none;
+  color: var(--accent);
+}
+
+.copy-button:hover {
+  background: var(--bg-selected);
+  color: var(--text-strong);
+}
+
+.install pre {
+  margin: 0;
+  padding: calc(1.2 * var(--u)) calc(1.8 * var(--u));
+  font-size: max(0.8125rem, calc(1.44 * var(--u)));
+  line-height: 1.6;
+  color: var(--text-strong);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.install-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+
+.install-links .copy-button {
+  font-size: max(0.9375rem, calc(1.6 * var(--u)));
+}
+
+/* 下に続くコマンド集。1 画面目に重ならないよう、大きく空けて始める */
+.usage {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2.2 * var(--u));
+  margin-top: calc(2.4 * var(--u));
+  scroll-margin-top: calc(3 * var(--u));
+  font-size: max(1rem, calc(1.8 * var(--u)));
+}
+
+.usage h3 {
+  margin: 0;
+  font-size: max(1.25rem, calc(2.6 * var(--u)));
+  line-height: 1.4;
+  color: var(--text-strong);
+}
+
+.usage p {
+  margin: 0;
+  color: var(--text-sub);
+}
+
+.usage ul {
+  margin: calc(0.6 * var(--u)) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.usage li {
+  display: grid;
+  grid-template-columns: 13em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.3em calc(1.6 * var(--u));
+  padding: calc(0.5 * var(--u)) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.usage code {
+  font-size: 0.95em;
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+/* 行ごとに並ぶので、コマンドより目立たせない */
+.usage .copy-button {
+  border-color: var(--border);
+  font-size: 0.85em;
+  color: var(--text-sub);
+}
+
+.usage .copy-button:hover {
+  border-color: var(--accent);
+  color: var(--text-strong);
+}
+
 /* ---- デモ: 画面が主役なので、見出しは 1 行に抑えて場所を譲る ---- */
 
 .slide-demo {
@@ -445,6 +600,15 @@ html:active-view-transition-type(backward) { --dir: -1; }
   .layers,
   .features {
     grid-template-columns: 1fr;
+  }
+
+  .usage li {
+    grid-template-columns: 1fr;
+  }
+
+  .usage .copy-button {
+    justify-self: start;
+    margin-left: 0;
   }
 
   .pipeline {
