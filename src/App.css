@@ -104,7 +104,7 @@
   color: var(--text-strong);
 }
 
-/* ---- 言葉だけで見せるスライド（コンセプト・まとめ） ---- */
+/* ---- 言葉だけで見せるスライド（課題・コンセプト・まとめ） ---- */
 
 .slide-statement h2 {
   font-size: max(2.5rem, calc(8 * var(--u)));
@@ -113,39 +113,6 @@
 .slide-statement .lead {
   margin-top: calc(2.4 * var(--u));
   font-size: max(1.25rem, calc(2.8 * var(--u)));
-}
-
-/* ---- 2 課題: 同じことを書いた 2 つの文書 ---- */
-
-.excerpts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: calc(2 * var(--u));
-}
-
-.excerpt {
-  padding: calc(2.2 * var(--u)) calc(2.6 * var(--u));
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg-sub);
-}
-
-.excerpt-path {
-  margin: 0 0 calc(1 * var(--u));
-  font-family: var(--mono);
-  font-size: max(0.875rem, calc(1.7 * var(--u)));
-  color: var(--text-sub);
-}
-
-.excerpt-body {
-  margin: 0;
-  font-size: max(1.125rem, calc(2.6 * var(--u)));
-  line-height: 1.6;
-  color: var(--text-strong);
-}
-
-.excerpt mark {
-  padding: 0 0.15em;
 }
 
 /* ---- 4 検知と取り込み: 左半分は自動、右半分は人の判断 ---- */
@@ -595,7 +562,6 @@ html:active-view-transition-type(backward) { --dir: -1; }
     padding: 2rem 1.25rem;
   }
 
-  .excerpts,
   .handoff,
   .layers,
   .features {
