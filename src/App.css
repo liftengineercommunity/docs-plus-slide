@@ -264,6 +264,162 @@
   color: var(--text-sub);
 }
 
+/* ---- 6 仕組み: 手元で書き、GitHub で正本になり、手元に戻る一周 ---- */
+
+.pipeline {
+  --gap: calc(4 * var(--u));
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 var(--gap);
+}
+
+.zone {
+  margin: 0;
+  padding-bottom: calc(1 * var(--u));
+  font-size: max(0.9375rem, calc(1.6 * var(--u)));
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.zone-local {
+  grid-column: span 2;
+}
+
+.zone-remote {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.pipeline ol {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas:
+    "write check pr"
+    "search sync main";
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline li {
+  position: relative;
+  padding: calc(1.6 * var(--u)) calc(1.8 * var(--u));
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-sub);
+  font-size: max(0.9375rem, calc(1.65 * var(--u)));
+  color: var(--text);
+  word-break: auto-phrase;
+}
+
+.pipeline strong {
+  display: block;
+  margin-bottom: 0.2em;
+  font-size: 1.45em;
+  color: var(--text-strong);
+}
+
+.step-write { grid-area: write; }
+.step-check { grid-area: check; }
+.step-pr { grid-area: pr; }
+.step-main { grid-area: main; }
+.step-sync { grid-area: sync; }
+.step-search { grid-area: search; }
+
+.pipeline :is(.step-pr, .step-main) {
+  border-color: var(--accent);
+}
+
+.pipeline .step-main {
+  background: var(--bg-selected);
+}
+
+/* 次の段への矢印。箱と箱の間に置く */
+.pipeline li:not(.step-search)::after {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--gap);
+  height: var(--gap);
+  font-size: calc(2.4 * var(--u));
+  line-height: 1;
+  color: var(--text-sub);
+}
+
+.pipeline :is(.step-write, .step-check)::after {
+  content: "→" / "";
+  top: calc(50% - var(--gap) / 2);
+  left: 100%;
+}
+
+.pipeline .step-pr::after {
+  content: "↓" / "";
+  top: 100%;
+  left: calc(50% - var(--gap) / 2);
+}
+
+.pipeline :is(.step-main, .step-sync)::after {
+  content: "←" / "";
+  top: calc(50% - var(--gap) / 2);
+  right: 100%;
+}
+
+/* ---- 8 現在地・9 今後 ---- */
+
+.features,
+.roadmap {
+  display: grid;
+  margin: 0;
+}
+
+.features {
+  grid-template-columns: 1fr 1fr;
+  gap: calc(3.6 * var(--u)) calc(5 * var(--u));
+}
+
+.features > div {
+  padding-top: calc(1.6 * var(--u));
+  border-top: 2px solid var(--border);
+}
+
+:is(.features, .roadmap) dt {
+  font-size: max(1.25rem, calc(2.5 * var(--u)));
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-strong);
+}
+
+:is(.features, .roadmap) dd {
+  margin: calc(0.6 * var(--u)) 0 0;
+  font-size: max(1rem, calc(1.9 * var(--u)));
+  color: var(--text-sub);
+  word-break: auto-phrase;
+}
+
+/* 次にやることを主役にし、その先は小さく添える */
+.roadmap {
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: calc(3 * var(--u));
+  align-items: start;
+}
+
+.roadmap > div {
+  padding: calc(2 * var(--u)) 0;
+}
+
+.roadmap .is-main {
+  padding: calc(2 * var(--u)) calc(2.4 * var(--u));
+  border-radius: 6px;
+  background: var(--bg-selected);
+}
+
+.roadmap .is-main dd {
+  color: var(--text);
+}
+
 /* ---- デモ: 画面が主役なので、見出しは 1 行に抑えて場所を譲る ---- */
 
 .slide-demo {
@@ -331,7 +487,29 @@ html:active-view-transition-type(backward) { --dir: -1; }
 
   .excerpts,
   .handoff,
-  .layers {
+  .layers,
+  .features,
+  .roadmap {
     grid-template-columns: 1fr;
+  }
+
+  .pipeline {
+    display: block;
+  }
+
+  /* 1 列では場所ごとに分けられないので、流れの順だけを見せる */
+  .zone,
+  .pipeline li::after {
+    display: none !important;
+  }
+
+  .pipeline ol {
+    grid-template-areas: none;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .pipeline li {
+    grid-area: auto;
   }
 }

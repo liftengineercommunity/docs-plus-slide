@@ -87,7 +87,7 @@ export function LayersSlide() {
           <p className="figure-change"><small>314 KB から</small>26 KB へ</p>
           <p className="figure-caption">
             一覧の応答を概要だけにしたときの大きさ。<br />
-            開発メンバーが個人で運用するシステムでの実測。
+            開発メンバー個人の、別システムでの実測。
           </p>
         </div>
       </div>
