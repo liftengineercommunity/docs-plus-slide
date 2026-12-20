@@ -375,6 +375,91 @@
   word-break: auto-phrase;
 }
 
+/* ---- 9 インストール: OS ごとに、端末に貼る 1 行を見せる ---- */
+
+.slide-install {
+  gap: calc(2.6 * var(--u));
+}
+
+.slide-install .lead {
+  margin-top: calc(0.8 * var(--u));
+}
+
+.slide-install a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.slide-install a:hover {
+  color: var(--text-strong);
+}
+
+.installs {
+  display: grid;
+  gap: calc(1.8 * var(--u));
+}
+
+.install {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-sub);
+}
+
+.install header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2em calc(2 * var(--u));
+  padding: calc(0.9 * var(--u)) calc(1.8 * var(--u));
+  border-bottom: 1px solid var(--border);
+  font-size: max(0.9375rem, calc(1.6 * var(--u)));
+  color: var(--text-sub);
+}
+
+.install h3,
+.install header p {
+  margin: 0;
+}
+
+.install h3 {
+  font-size: max(1.25rem, calc(2.4 * var(--u)));
+  line-height: 1.4;
+  color: var(--text-strong);
+}
+
+.install small {
+  margin-left: 0.6em;
+  font-size: 0.67em;
+  font-weight: 400;
+  color: var(--text-sub);
+}
+
+.copy-button {
+  min-width: 9em;
+  margin-left: auto;
+  padding: 0.3em 1em;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: none;
+  color: var(--accent);
+}
+
+.copy-button:hover {
+  background: var(--bg-selected);
+  color: var(--text-strong);
+}
+
+.install pre {
+  margin: 0;
+  padding: calc(1.2 * var(--u)) calc(1.8 * var(--u));
+  font-size: max(0.8125rem, calc(1.44 * var(--u)));
+  line-height: 1.6;
+  color: var(--text-strong);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
 /* ---- デモ: 画面が主役なので、見出しは 1 行に抑えて場所を譲る ---- */
 
 .slide-demo {
