@@ -264,6 +264,30 @@
   color: var(--text-sub);
 }
 
+/* ---- デモ: 画面が主役なので、見出しは 1 行に抑えて場所を譲る ---- */
+
+.slide-demo {
+  gap: calc(1.2 * var(--u));
+  padding: calc(1.6 * var(--u)) calc(2.4 * var(--u)) 0;
+}
+
+.demo-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 calc(3 * var(--u));
+}
+
+.slide-demo h2 {
+  font-size: max(1.5rem, calc(2.8 * var(--u)));
+}
+
+.slide-demo .note {
+  font-size: max(0.8125rem, calc(1.2 * var(--u)));
+  color: var(--text-sub);
+}
+
 /* ---- 切り替え: 進む向きに少しだけ動かす ---- */
 
 @keyframes leave {
